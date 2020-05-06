@@ -12,9 +12,15 @@ $ python script/geohash_data_generator.py --num X --mode order
 ```
 ##### result
 
-Relative values are important because they include a lot of communication time (up to 5 seconds at most).
+Relative values are important because they include a lot of communication time (proportional to the data).
 More including some useless logs and data encryption.
 
-|server data size|client data size|time|
-|---|---|---|
-|1000|1000||
+|server data size|client data size|PSI time[ms]|Total time [ms]|
+|---|---|---|---|
+|100|100|0|2100|
+|5000|100|1|2056|
+|100|5000|8|14000|
+|5000|5000|15|14000|
+
+PSI execution time is 0~20ms, very fast in this magnitude.
+
